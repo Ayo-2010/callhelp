@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: callhelp
+    env: node
+    buildCommand: npm run build
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: NVIDIA_API_KEY
+        sync: false
+      - key: NVIDIA_MODEL
+        value: qwen/qwen4-35b-a3b
+      - key: PUBLIC_URL
+        sync: false
+      - key: PUBLIC_WSS_URL
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
