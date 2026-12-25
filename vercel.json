@@ -5,6 +5,7 @@
   "installCommand": "npm install",
   "framework": null,
   "regions": ["iad1"],
+  "outputDirectory": "dist",
   "routes": [
     { "src": "/(.*)", "dest": "/api/index.ts" }
   ]
