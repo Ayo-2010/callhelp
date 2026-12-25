@@ -50,15 +50,20 @@ app.post("/api/chat", async (req, res) => {
 // Voice route for Twilio
 app.use(voiceRoutes);
 
-// HTTP server
-const server = createServer(app);
+// Export the app for Vercel serverless
+export { app };
 
-// Initialize ConversationRelay WebSocket
-initializeConversationRelay(server);
+// Only start the server when running locally (not on Vercel)
+if (process.env.VERCEL !== "1") {
+  const server = createServer(app);
 
-// Start server
-const PORT = Number(process.env.PORT || 3000);
+  // Initialize ConversationRelay WebSocket
+  initializeConversationRelay(server);
 
-server.listen(PORT, () => {
-  console.log(`CallHelp running on port ${PORT}`);
-});
+  // Start server
+  const PORT = Number(process.env.PORT || 3000);
+
+  server.listen(PORT, () => {
+    console.log(`CallHelp running on port ${PORT}`);
+  });
+}
